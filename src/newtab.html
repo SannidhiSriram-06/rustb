@@ -1,0 +1,54 @@
+<!doctype html><meta charset=utf-8><title>New tab</title>
+<style>
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;color:#fff}
+body{background:
+ radial-gradient(120% 60% at 70% 55%,rgba(255,255,255,.18),transparent 60%),
+ linear-gradient(180deg,#a9b9c1 0%,#8e9fa8 35%,#6f7f87 55%,#3a4247 80%,#1f2327 100%)}
+#clock{position:absolute;left:44px;top:34px;font-size:84px;font-weight:300;letter-spacing:-2px;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+#clock small{font-size:19px;font-weight:500;letter-spacing:0;vertical-align:top;margin-left:6px;position:relative;top:14px}
+#gear{position:absolute;right:48px;top:44px;width:20px;height:20px;opacity:.85;fill:none;stroke:#fff;stroke-width:1.7}
+#sites{position:absolute;top:44px;left:0;right:0;display:flex;justify-content:center;gap:20px}
+.site{width:76px;text-align:center;font-size:14px;font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.45);cursor:pointer}
+.site div{width:74px;height:74px;border-radius:18px;background:rgba(255,255,255,.62);margin-bottom:12px;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.site span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#dots{position:absolute;top:220px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+#dots i{width:9px;height:9px;border-radius:5px;background:rgba(255,255,255,.95)}#dots i+i{width:24px;background:rgba(255,255,255,.95)}#dots i:first-child{background:rgba(255,255,255,.95)}
+#leo{position:absolute;top:268px;left:50%;transform:translateX(-50%);width:550px;height:64px;border-radius:12px;background:#1c1c1c;display:flex;align-items:center;padding:0 20px;gap:14px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#leo input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:18px;-webkit-user-select:text;user-select:text}
+#leo input::placeholder{color:#8d8d92}
+#stats{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:680px;padding:20px 22px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(60,52,48,.92),rgba(50,46,44,.9));box-shadow:0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(20px)}
+#stats h4{margin:0 0 22px;font-size:13px;font-weight:600;letter-spacing:.3px}
+#stats .row{display:flex;justify-content:space-between}
+#stats b{display:block;font-size:30px;font-weight:600}#stats b small{font-size:20px;font-weight:600}
+#stats span{font-size:14px;color:#d8d3d0}
+.c1{color:#ff7a59}.c2{color:#9b8cf5}
+.col:nth-child(2){text-align:left}.col:nth-child(3){text-align:right}
+</style>
+<div id=clock></div>
+<svg id=gear viewBox="0 0 24 24"><circle cx=12 cy=12 r=3.2 /><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg>
+<div id=sites>
+ <div class=site onclick="location.href='https://huggingface.co'"><div>🤗</div><span>Hugging F…</span></div>
+ <div class=site onclick="location.href='https://magnitude.run'"><div>🖥</div><span>Magnitud…</span></div>
+ <div class=site onclick="location.href='https://instagram.com'"><div style="background:linear-gradient(135deg,#feda75,#d62976 55%,#4f5bd5)">📷</div><span>Instagram</span></div>
+ <div class=site onclick="location.href='https://substack.com'"><div style="background:#111;color:#ffe14a;font-weight:800">S</div><span>Sannidhi …</span></div>
+ <div class=site onclick="location.href='https://chatgpt.com'"><div>◎</div><span>ChatGPT</span></div>
+ <div class=site><div style="font-weight:200;color:#fff;background:rgba(255,255,255,.35)">+</div><span>Add site</span></div>
+</div>
+<div id=dots><i></i><i></i></div>
+<div id=leo><svg width=22 height=22 viewBox="0 0 24 24"><path fill="#fb542b" d="M12 2.5 6 4.2 3 3.4l1.1 4L3 10.4l3.7 7.6L12 21.5l5.3-3.5 3.7-7.6-1.1-3 1.1-4-3 .8z"/></svg>
+ <input id=q placeholder="Ask anything, find anything…" autofocus></div>
+<div id=stats><h4>STATS</h4><div class=row>
+ <div class=col><b class=c1 id=n>0</b><span>Trackers &amp; ads blocked</span></div>
+ <div class=col><b class=c2 id=mb>0 <small>MB</small></b><span>Bandwidth saved</span></div>
+ <div class=col><b id=min>0 <small>Minutes</small></b><span>Time saved</span></div></div></div>
+<script>
+const blocked=__BLOCKED__;
+n.textContent=blocked.toLocaleString();
+mb.firstChild.textContent=Math.round(blocked*0.0121).toLocaleString()+' ';
+min.firstChild.textContent=Math.round(blocked*0.051/60)+' ';
+function tick(){const d=new Date();let h=d.getHours();const ap=h<12?'am':'pm';h=h%12||12;
+ clock.innerHTML=h+':'+String(d.getMinutes()).padStart(2,'0')+'<small>'+ap+'</small>'}
+tick();setInterval(tick,10000);
+q.onkeydown=e=>{if(e.key=='Enter'&&q.value.trim())location.href='https://search.brave.com/search?q='+encodeURIComponent(q.value)};
+</script>

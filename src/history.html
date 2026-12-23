@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf-8><title>History</title>
+<style>
+:root{color-scheme:dark}
+*{font-family:-apple-system,BlinkMacSystemFont,system-ui;box-sizing:border-box}
+body{margin:0;background:#1b1b1f;color:#ececef}
+header{position:sticky;top:0;background:#1b1b1f;padding:22px 40px 14px;display:flex;align-items:center;gap:20px;border-bottom:1px solid #2e2e34}
+h1{font-size:22px;font-weight:600;margin:0;flex:none}
+#q{flex:1;max-width:560px;height:38px;border-radius:19px;border:0;background:#2b2b31;color:#ececef;padding:0 18px;font-size:14px;outline:0}
+button{background:#2b2b31;color:#ececef;border:0;border-radius:8px;padding:9px 14px;font-size:13px}button:hover{background:#3a3a41}
+main{max-width:900px;margin:0 auto;padding:10px 40px 60px}
+h3{font-size:13px;color:#9a9aa2;font-weight:600;margin:26px 0 6px}
+.r{display:flex;align-items:center;gap:14px;padding:9px 10px;border-radius:8px}.r:hover{background:#26262c}
+.r time{width:64px;color:#9a9aa2;font-size:12.5px;flex:none}
+.r a{flex:1;min-width:0;color:#ececef;text-decoration:none;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.r a small{color:#8a8a92;margin-left:12px;font-size:12.5px}
+.r b{visibility:hidden;color:#9a9aa2;font-weight:400;padding:2px 8px;border-radius:6px}.r:hover b{visibility:visible}.r b:hover{background:#3a3a41}
+#empty{color:#9a9aa2;padding:40px 10px}
+</style>
+<header><h1>History</h1><input id=q placeholder="Search history" autofocus><button onclick="if(confirm('Clear all browsing history?')){window.ipc.postMessage('hclear');H=[];render()}">Clear browsing data</button></header>
+<main id=m></main>
+<script>
+let H=__DATA__;
+const esc=t=>(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function day(ts){const d=new Date(ts*1000),n=new Date(),y=new Date(Date.now()-864e5);
+ if(d.toDateString()==n.toDateString())return'Today';if(d.toDateString()==y.toDateString())return'Yesterday';
+ return d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}
+function render(){const f=q.value.toLowerCase();let last='',out='';
+ const rows=H.filter(e=>!f||e.url.toLowerCase().includes(f)||(e.title||'').toLowerCase().includes(f));
+ for(const e of rows){const dd=day(e.ts);if(dd!=last){out+=`<h3>${dd}</h3>`;last=dd}
+  const t=new Date(e.ts*1000).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  out+=`<div class=r><time>${t}</time><a href="${esc(e.url)}">${esc(e.title||e.url)}<small>${esc(new URL(e.url).hostname)}</small></a><b title="Remove" onclick="del('${esc(e.url).replace(/'/g,"\\'")}')">✕</b></div>`}
+ m.innerHTML=out||'<div id=empty>No history found.</div>'}
+function del(u){window.ipc.postMessage('hdel:'+u);H=H.filter(e=>e.url!=u);render()}
+q.oninput=render;render();
+</script>

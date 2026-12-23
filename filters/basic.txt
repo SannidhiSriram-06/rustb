@@ -1,0 +1,13 @@
+! Starter list (uBlock Origin / ABP syntax). Replace/extend with EasyList, uBO filters, etc.
+||doubleclick.net^
+||googlesyndication.com^
+||googleadservices.com^
+||google-analytics.com^
+||googletagmanager.com^
+||adservice.google.com^
+||facebook.net^$third-party
+||taboola.com^
+||outbrain.com^
+##.adsbygoogle
+##.ad-banner
+##[id^="google_ads_"]

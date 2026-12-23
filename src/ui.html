@@ -1,0 +1,161 @@
+<!doctype html><meta charset=utf-8>
+<style>
+:root{color-scheme:dark;--strip:#17171b;--bar:#232328;--tab:#3a3a40;--omni:#17171b;--fg:#ececef;--dim:#9a9aa2;--accent:#6b5cf2}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;cursor:default;font:13px -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui}
+html,body{margin:0;height:100%;background:var(--bar);color:var(--fg);overflow:hidden}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* ---- tab strip ---- */
+#strip{height:42px;background:var(--strip);display:flex;align-items:flex-start;padding:6px 8px 0 84px;gap:0}
+#tabs{display:flex;min-width:0;flex:0 1 auto;max-width:calc(100% - 140px)}
+.tab{position:relative;display:flex;align-items:center;gap:8px;height:32px;width:240px;min-width:44px;flex:0 1 240px;padding:0 10px;border-radius:9px;color:var(--fg);overflow:hidden}
+.tab+.tab:not(.active):not(.pre)::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:#3a3a41}
+.tab.active{background:var(--tab)}
+.tab.active::before,.tab.pre::after{display:none}
+.tab:not(.active):hover{background:#26262c}
+.tab .fav{width:16px;height:16px;border-radius:3px;flex:none;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;background:#55555d;color:#fff;overflow:hidden}
+.tab .fav img{width:16px;height:16px}
+.tab .t{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.tab.sleep .t,.tab.sleep .fav{opacity:.45}
+.tab .x{width:20px;height:20px;border-radius:5px;display:none;align-items:center;justify-content:center;color:var(--dim)}
+.tab.active .x,.tab:hover .x{display:flex}.tab .x:hover{background:rgba(255,255,255,.12);color:#fff}
+.tab .x svg{width:12px;height:12px}
+#plus{width:30px;height:30px;margin:1px 6px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--fg);flex:none}
+#plus:hover,.ib:hover{background:rgba(255,255,255,.1)}
+#spacer{flex:1;align-self:stretch}
+#tabsearch{width:30px;height:30px;margin:1px 2px;display:flex;align-items:center;justify-content:center;border-radius:8px}
+/* ---- toolbar ---- */
+#bar{height:44px;display:flex;align-items:center;gap:2px;padding:0 10px 0 8px;background:var(--bar)}
+.ib{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#d8d8dd;flex:none;position:relative}
+.ib.off{color:#6c6c74}
+#omni{flex:1;height:34px;margin:0 8px 0 6px;background:var(--omni);border-radius:9px;display:flex;align-items:center;padding:0 10px;gap:8px;border:2px solid transparent}
+#omni.focus{border-color:var(--accent)}
+#g{width:16px;height:16px;border-radius:50%;flex:none;font-weight:700;font-size:13px;line-height:16px;text-align:center;background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0);-webkit-background-clip:text;background-clip:text;color:transparent}
+#url{flex:1;background:none;border:0;outline:0;color:var(--fg);-webkit-user-select:text;user-select:text;cursor:text;font-size:14px;min-width:0}
+#url::placeholder{color:var(--dim)}
+.badge{position:absolute;top:1px;right:0;background:#fb542b;color:#fff;font-size:9px;font-weight:700;border-radius:7px;padding:0 3px;line-height:12px}
+.sep{width:1px;height:18px;background:#3a3a41;margin:0 4px;flex:none}
+/* ---- bookmarks bar ---- */
+#bm{height:33px;background:var(--bar);display:flex;align-items:center;padding:0 10px 0 8px;overflow:hidden;gap:0}
+.b{display:flex;align-items:center;gap:7px;padding:0 9px;height:26px;border-radius:7px;white-space:nowrap;font-size:13.5px;flex:none}
+.b:hover{background:rgba(255,255,255,.1)}
+.b i{width:17px;height:17px;border-radius:4px;display:flex;align-items:center;justify-content:center;font:700 10px/1 -apple-system;font-style:normal;color:#fff}
+#more{margin-left:auto;padding:0 8px;flex:none}
+body.nobm #bm{display:none}
+#sug{display:none;position:absolute;left:0;right:0;top:84px;z-index:20;padding:0 0 8px;background:var(--bar)}
+#sug .box{margin:0 auto;background:#2b2b31;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.45);padding:6px;border:1px solid #3a3a41}
+.sr{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:8px;overflow:hidden;white-space:nowrap}
+.sr.sel,.sr:hover{background:#44444c}
+.sr svg{width:16px;height:16px;color:#a8a8b0}
+.sr .a{font-size:14px;overflow:hidden;text-overflow:ellipsis}.sr .u{font-size:13px;color:#8d9bff;overflow:hidden;text-overflow:ellipsis;margin-left:2px}
+.sr .u::before{content:"— ";color:#777}
+#find{display:none;height:40px;background:var(--bar);align-items:center;gap:8px;padding:0 12px;border-top:1px solid #33333a}
+body.find #find{display:flex}
+#fq{width:260px;height:28px;border-radius:7px;border:2px solid var(--accent);background:var(--omni);color:var(--fg);padding:0 8px;outline:0;font-size:13px;-webkit-user-select:text;user-select:text;cursor:text}
+.on svg path{fill:#ececef}
+</style>
+<div id=strip><div id=tabs></div><div id=plus onclick="s('new')" title="New tab"><svg><use/></svg></div><div id=spacer></div><div id=tabsearch class=ib title="Search tabs"><svg><use/></svg></div></div>
+<div id=bar>
+ <div class=ib data-i=back onclick="s('back')" title="Back"></div>
+ <div class="ib off" data-i=fwd onclick="s('forward')" title="Forward"></div>
+ <div class=ib data-i=reload onclick="s('reload')" title="Reload"></div>
+ <div class=ib data-i=home onclick="s('home')" title="Home"></div>
+ <div class=ib data-i=bookmark onclick="s('bookmark')" title="Bookmark this tab"></div>
+ <div id=omni><span id=g>G</span>
+  <input id=url spellcheck=false autocomplete=off autocapitalize=off>
+  <div class=ib id=shield style="width:26px;height:26px" title="Shields are up"><svg viewBox="0 0 24 24" style="stroke:none;fill:#fb542b"><path d="M12 2.5 6 4.2 3 3.4l1.1 4L3 10.4l3.7 7.6L12 21.5l5.3-3.5 3.7-7.6-1.1-3 1.1-4-3 .8z"/><path fill="#fff" d="M12 7.5 8.3 9.2l1 3.2 2.7 4.1 2.7-4.1 1-3.2z"/></svg><span class=badge id=blocked style="display:none"></span></div>
+  <div class=ib style="width:26px;height:26px" title="Brave Rewards"><svg viewBox="0 0 24 24" style="stroke:none"><defs><linearGradient id=rg x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#ff5000"/><stop offset=1 stop-color="#8a2be2"/></linearGradient></defs><path fill="url(#rg)" d="M12 3 22 20H2z"/><path fill="#fff" d="M12 9l3.6 7H8.4z"/></svg></div>
+ </div>
+ <div class=ib data-i=moon style="opacity:.35"></div>
+ <div class=ib data-i=oo></div>
+ <div class=ib data-i=mouse style="color:#4aa3ff"></div>
+ <div class=ib data-i=shieldb style="color:#8ea0d8"></div>
+ <div class=ib data-i=puzzle title="Extensions"></div>
+ <div class=ib data-i=download title="Downloads"></div>
+ <div class=ib data-i=sidebar title="Sidebar"></div>
+ <div class=ib data-i=wallet title="Wallet"></div>
+ <div class=ib data-i=sparkle title="Leo AI"></div>
+ <div class=ib data-i=vpn title="VPN"></div>
+ <div class=ib data-i=menu id=menu title="Menu"></div>
+</div>
+<div id=bm><div class=b data-i=apps style="padding:0 6px"></div><div class=sep></div></div>
+<div id=sug><div class=box id=sugbox></div></div>
+<div id=find><input id=fq placeholder="Find in page" spellcheck=false><div class=ib onclick="findStep(true)" title="Previous" id=fp></div><div class=ib onclick="findStep(false)" title="Next" id=fn></div><div class=ib onclick="s('findclose')" title="Close" id=fx></div></div>
+<script>
+const s=m=>window.ipc.postMessage(m);
+const P={
+ back:'<path d="M15 5l-7 7 7 7"/>',fwd:'<path d="M9 5l7 7-7 7"/>',
+ reload:'<path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/>',
+ home:'<path d="M4 11l8-7 8 7M6 10v9h4v-5h4v5h4v-9"/>',
+ bookmark:'<path d="M7 4h10v16l-5-4-5 4z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',
+ chev:'<path d="M6 9l6 6 6-6"/>',
+ apps:'<rect x=4 y=4 width=6.5 height=6.5 rx=2/><rect x=13.5 y=4 width=6.5 height=6.5 rx=2/><rect x=4 y=13.5 width=6.5 height=6.5 rx=2/><rect x=13.5 y=13.5 width=6.5 height=6.5 rx=2/>',
+ puzzle:'<path d="M9 4h4a1 1 0 0 1 1 1v2a2 2 0 1 1 0 4v0h3a1 1 0 0 1 1 1v3a2 2 0 1 0 0 4v0a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-4a2 2 0 1 1 0-4V5a1 1 0 0 1 1-1z" transform="translate(0 -1) scale(.95)"/>',
+ download:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+ sidebar:'<rect x=3.5 y=5 width=17 height=14 rx=3/><path d="M14.5 5v14"/>',
+ wallet:'<rect x=3.5 y=6 width=17 height=13 rx=3/><path d="M16 12.5h2.5M3.5 9h13"/>',
+ sparkle:'<path d="M10 4l1.8 5.2L17 11l-5.2 1.8L10 18l-1.8-5.2L3 11l5.2-1.8zM18 3l.8 2.2L21 6l-2.2.8L18 9l-.8-2.2L15 6l2.2-.8z"/>',
+ vpn:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+ moon:'<circle cx=12 cy=12 r=7.5 fill="currentColor"/>',
+ oo:'<circle cx=8 cy=13 r=3/><circle cx=16 cy=13 r=3/><path d="M5 8l3 2M19 8l-3 2"/>',
+ mouse:'<rect x=8 y=3.5 width=8 height=17 rx=4/><path d="M12 7.5v3.5"/>',
+ shieldb:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z" fill="currentColor" fill-opacity=".25"/>'
+};
+const svg=n=>`<svg viewBox="0 0 24 24">${P[n]}</svg>`;
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=svg(e.dataset.i));
+plus.innerHTML=svg('plus');tabsearch.innerHTML=svg('chev');
+P.clock='<circle cx=12 cy=12 r=8/><path d="M12 7.5V12l3 2"/>';P.search='<circle cx=11 cy=11 r=6.5/><path d="M16 16l4.5 4.5"/>';P.star='<path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.8 5.4-.7z"/>';
+// ---- omnibox suggestions (history + bookmarks), drawn by growing this webview over the page ----
+let rows=[],sel=-1,typed='';
+function drawSug(){
+ if(!rows.length||document.activeElement!==url){sug.style.display='none';s('sugh:0');return}
+ const icon=r=>svg(r[2]=='b'?'star':r[2]=='q'?'search':'clock');
+ sugbox.innerHTML=rows.map((r,i)=>`<div class="sr ${i==sel?'sel':''}" onmousedown="event.preventDefault();pick(${i})">${icon(r)}<span class=a>${esc(r[2]=='q'?typed:(r[0]||r[1]))}</span>${r[2]=='q'?'<span class=u>Search</span>':`<span class=u>${esc(r[1].replace(/^https?:\/\/(www\.)?/,''))}</span>`}</div>`).join('');
+ sugbox.style.width=omni.getBoundingClientRect().width+'px';sugbox.style.marginLeft=omni.getBoundingClientRect().left+'px';
+ sug.style.display='block';s('sugh:'+Math.ceil(84+sugbox.getBoundingClientRect().height+16));
+}
+window.showSuggest=r=>{rows=typed.trim()?[[typed,'','q'],...r]:[];sel=-1;drawSug()};
+function pick(i){const r=rows[i];hideSug();s('nav:'+(r[1]||r[0]));url.blur()}
+function hideSug(){rows=[];sel=-1;sug.style.display='none';s('sugh:0')}
+url.addEventListener('input',()=>{typed=url.value;s('suggest:'+url.value)});
+url.addEventListener('blur',()=>setTimeout(hideSug,0));
+const colors=['#ea4335','#1a73e8','#f59e0b','#10b981','#8b5cf6','#ec4899','#0ea5e9','#6b7280'];
+const hue=t=>colors[[...t].reduce((a,c)=>a+c.charCodeAt(0),0)%colors.length];
+const esc=t=>(t||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const host=u=>{try{return new URL(u).hostname}catch(e){return ''}};
+window.setState=st=>{
+ document.body.classList.toggle('nobm',!st.bm);document.body.classList.toggle('find',st.find);
+ const bmh=`<div class=b style="padding:0 6px">${svg('apps')}</div><div class=sep></div>`+st.bookmarks.map(b=>{const h=host(b[1]);
+  return `<div class=b title="${esc(b[1])}" onclick="s('open:'+this.dataset.u)" oncontextmenu="event.preventDefault();s('bmdel:'+this.dataset.u)" data-u="${esc(b[1])}"><i style="background:${hue(h)}">${esc((b[0]||h).charAt(0).toUpperCase())}</i>${esc(b[0])}</div>`}).join('')+`<div class=b id=more>»</div>`;
+ if(bmh!==window._bmh){window._bmh=bmh;bm.innerHTML=bmh}
+ const cur=st.tabs.find(t=>t.id==st.active);
+ document.querySelector('[data-i=bookmark]').classList.toggle('on',!!cur&&st.bookmarks.some(b=>b[1]==cur.url));
+ const act=st.tabs.findIndex(t=>t.id==st.active);
+ tabs.innerHTML=st.tabs.map((t,i)=>{
+  const nt=t.url=='rustb://newtab', hp=t.url=='rustb://history', h=host(t.url);
+  const fav=hp?svg('clock').replace('<svg','<svg style="width:16px;height:16px"'):nt?`<svg viewBox="0 0 24 24" style="stroke:none;fill:#fb542b;width:16px;height:16px"><path d="M12 2.5 6 4.2 3 3.4l1.1 4L3 10.4l3.7 7.6L12 21.5l5.3-3.5 3.7-7.6-1.1-3 1.1-4-3 .8z"/></svg>`
+   :`<img src="https://${h}/favicon.ico" onerror="this.replaceWith(document.createTextNode('${esc(h).charAt(h.startsWith('www.')?4:0).toUpperCase()}'))">`;
+  const cls=['tab',t.id==st.active?'active':'',t.live?'':'sleep',i==act-1?'pre':''].join(' ');
+  return `<div class="${cls}" onclick="s('switch:${t.id}')"><span class=fav>${fav}</span><span class=t>${esc(nt?'New tab':(t.title||t.url))}</span><span class=x onclick="event.stopPropagation();s('close:${t.id}')">${svg('close')}</span></div>`}).join('');
+ const a=st.tabs.find(t=>t.id==st.active);
+ if(a&&document.activeElement!==url)url.value=a.url.startsWith('rustb://')?'':a.url;
+ blocked.style.display=st.blocked?'block':'none';blocked.textContent=st.blocked>99?'99+':st.blocked;
+ menu.title='rustb — '+(st.mem/1e9).toFixed(2)+' GB / 1.5 GB';
+};
+fp.innerHTML=svg('chev').replace('<path','<path transform="rotate(180 12 12)"');fn.innerHTML=svg('chev');fx.innerHTML=svg('close');
+window.openFind=()=>{fq.focus();fq.select()};
+window.findStep=back=>s('findn:'+fq.value+'\u0001'+(back?'b':'f'));
+fq.oninput=()=>s('findq:'+fq.value);
+fq.onkeydown=e=>{if(e.key=='Enter'){findStep(e.shiftKey)}else if(e.key=='Escape'){s('findclose')}};
+window.focusUrl=()=>{url.focus();url.select()};
+url.onfocus=()=>{omni.classList.add('focus');url.select()};
+url.onblur=()=>omni.classList.remove('focus');
+url.onkeydown=e=>{
+ if(e.key=='ArrowDown'||e.key=='ArrowUp'){if(!rows.length)return;e.preventDefault();sel=e.key=='ArrowDown'?(sel+1>=rows.length?-1:sel+1):(sel-1<-1?rows.length-1:sel-1);url.value=sel>=0&&rows[sel][1]?rows[sel][1]:typed;drawSug()}
+ else if(e.key=='Enter'&&url.value.trim()){if(sel>=0)pick(sel);else{hideSug();s('nav:'+url.value);url.blur()}}
+ else if(e.key=='Escape'){if(rows.length){hideSug()}else url.blur()}};
+// window dragging from empty tab-strip space
+strip.onmousedown=e=>{if(e.target===strip||e.target===spacer||e.target===tabs)s('drag')};
+strip.ondblclick=e=>{if(e.target===strip||e.target===spacer)s('zoomwin')};
+</script>

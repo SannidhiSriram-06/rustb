@@ -1,0 +1,18 @@
+[package]
+name = "rustb"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+adblock = { version = "0.14.0", features = ["content-blocking"] }
+block2 = { version = "0.6.2", default-features = false }
+muda = "0.22.3"
+objc2 = { version = "0.6", default-features = false }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["NSView", "NSResponder", "NSWindow"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["NSError", "NSString"] }
+objc2-web-kit = { version = "0.3", features = ["WKContentRuleList", "WKContentRuleListStore", "WKUserContentController", "WKWebView", "WKWebViewConfiguration", "block2"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sysinfo = "0.40.5"
+tao = "0.38.0"
+wry = { version = "0.58.2", features = ["devtools"] }
